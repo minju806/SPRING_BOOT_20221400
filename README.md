@@ -14,7 +14,7 @@
 
 ---
 
-## 주차별 진행 내용 (중간 점검 범위 : 2~7주차)
+## 주차별 진행 내용
 
 ### 2주차 - 스프링 부트 개발환경, 테스트 완료
 [index.html : 실행/수정 완료](https://github.com/minju806/SPRING_BOOT_20221400/blob/main/demo/src/main/resources/templates/index.html)
@@ -39,6 +39,9 @@
 ### 7주차 - 회원 관리 REST API(JSON) 완료
 [AdminApiController.java : 실행/수정 완료](https://github.com/minju806/SPRING_BOOT_20221400/blob/main/demo/src/main/java/com/example/demo/controller/AdminApiController.java)
 
+
+### 9주차 - 게시판 CRUD와 본인 확인, 조회수와 내가 쓴 글 모아 보기 완료
+[BoardController.java : 실행/수정 완료](demo/src/main/java/com/example/demo/controller/BoardController.java)
 
 ---
 

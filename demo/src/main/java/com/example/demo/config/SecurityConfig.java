@@ -31,8 +31,10 @@ public class SecurityConfig {
                         "/login", "/signup", "/error").permitAll()
                 .requestMatchers("/css/**", "/js/**", "/images/**", "/fonts/**").permitAll()
                 .requestMatchers("/api/hello").permitAll() // [7주차] 첫 API : 누구나
-                .requestMatchers("/admin/**", "/api/admin/**").hasRole("ADMIN") // 관리자만 (화면 + API)                .requestMatchers("/testdb").hasAnyRole("ADMIN", "MANAGER") // [연습②]
-                .anyRequest().authenticated()) // 나머지 : 로그인 필요
+                .requestMatchers("/admin/**", "/api/admin/**").hasRole("ADMIN")
+                .requestMatchers("/testdb").hasAnyRole("ADMIN", "MANAGER")
+                .requestMatchers("/board", "/board/{id:\\d+}").permitAll()
+                .anyRequest().authenticated()) // 나머지 주소는 로그인 필요
             .formLogin(form -> form // 2. 폼 로그인 설정 (인증)
                 .loginPage("/login")
                 .defaultSuccessUrl("/")

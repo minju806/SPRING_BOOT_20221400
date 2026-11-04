@@ -1,0 +1,119 @@
+package com.example.demo.model.service;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Sort;
+import org.springframework.stereotype.Service;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+
+import com.example.demo.model.domain.Member;
+import com.example.demo.model.domain.Post;
+import com.example.demo.model.dto.PostForm;
+import com.example.demo.model.repository.MemberRepository;
+import com.example.demo.model.repository.PostRepository;
+
+@Service
+public class PostService {
+
+    @Autowired
+    private PostRepository postRepository;
+
+    @Autowired
+    private MemberRepository memberRepository;
+
+    // 최신 글부터 목록에 보여준다.
+    public List<Post> findAll() {
+        return postRepository.findAll(Sort.by(Sort.Direction.DESC, "id"));
+    }
+
+    // 로그인한 회원을 작성자로 지정해 게시글을 저장한다.
+    public Post write(PostForm form, String username) {
+        validate(form);
+
+        Member author = memberRepository.findByUsername(username)
+                .orElseThrow(() -> new IllegalArgumentException("회원이 존재하지 않습니다."));
+
+        Post post = new Post();
+        post.setTitle(form.getTitle().trim());
+        post.setContent(form.getContent());
+        post.setAuthor(author);
+        post.setCreatedAt(LocalDateTime.now());
+
+        return postRepository.save(post);
+    }
+
+    public Post findById(Long id) {
+    return postRepository.findById(id)
+            .orElseThrow(() -> new ResponseStatusException(
+                    HttpStatus.NOT_FOUND, "글이 존재하지 않습니다."));
+    }
+
+    public Post read(Long id) {
+        Post post = findById(id);
+        post.setViewCount(post.getViewCount() + 1);
+        return postRepository.save(post);
+    }
+
+    // 수정 화면에 보여줄 글 조회
+    public Post findForEdit(Long id) {
+    Post post = findById(id);
+    checkWriter(post);
+    return post;
+    }
+
+    // 제목과 내용을 수정하고 수정 시간 기록
+    public Post edit(Long id, PostForm form) {
+        Post post = findForEdit(id);
+        validate(form);
+
+        post.setTitle(form.getTitle().trim());
+        post.setContent(form.getContent());
+        post.setUpdatedAt(LocalDateTime.now());
+
+        return postRepository.save(post);
+    }
+
+    public void delete(Long id) {
+        Post post = findById(id);
+        if (!isAdmin()) {
+            checkWriter(post);
+        }
+        postRepository.delete(post);
+    }
+
+    private void checkWriter(Post post) {
+        String loginUsername = SecurityContextHolder.getContext()
+                .getAuthentication().getName();
+
+        if (!post.getAuthor().getUsername().equals(loginUsername)) {
+            throw new AccessDeniedException("본인이 쓴 글만 수정·삭제할 수 있습니다.");
+        }
+    }
+
+    private boolean isAdmin() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        return auth.getAuthorities().stream()
+                .anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
+    }
+    
+    private void validate(PostForm form) {
+        if (form.getTitle() == null || form.getTitle().isBlank()
+                || form.getContent() == null || form.getContent().isBlank()) {
+            throw new IllegalArgumentException("제목과 내용을 모두 입력하세요.");
+        }
+
+        if (form.getTitle().trim().length() > 100) {
+            throw new IllegalArgumentException("제목은 100자까지 입력할 수 있습니다.");
+        }
+    }
+        
+    public List<Post> findMyPosts(String username) {
+        return postRepository.findByAuthor_UsernameOrderByIdDesc(username);
+    }
+}
