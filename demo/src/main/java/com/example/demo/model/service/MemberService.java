@@ -1,3 +1,4 @@
+
 package com.example.demo.model.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,6 +14,8 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import com.example.demo.model.domain.Member;
 import com.example.demo.model.dto.MemberForm;
 import com.example.demo.model.repository.MemberRepository;
+import com.example.demo.model.repository.PostRepository;
+import com.example.demo.model.repository.CommentRepository;
 
 @Service
 public class MemberService implements UserDetailsService { // 로그인을 위한 인터페이스 제공
@@ -22,6 +25,12 @@ public class MemberService implements UserDetailsService { // 로그인을 위�
 
     @Autowired // SecurityConfig 에 등록한 BCryptPasswordEncoder 주입
     private PasswordEncoder passwordEncoder;
+
+    @Autowired // ① 필드 추가
+    private PostRepository postRepository;
+
+    @Autowired
+    private CommentRepository commentRepository;
 
     public Member signup(MemberForm form) { // 회원가입
         // [7주차] JSON 요청에는 HTML required 검사가 없으므로 빈 값 직접 검사
@@ -84,7 +93,7 @@ public class MemberService implements UserDetailsService { // 로그인을 위�
     @PreAuthorize("hasRole('ADMIN')") // 관리자만 실행 가능 (2차 잠금)
     public Member changeRole(Long id, String role) { // 권한 변경 ([7주차] void → Member)
         if (!ROLES.contains(role)) { // 허용된 권한만
-            throw new IllegalArgumentException("허용되지 않는 권한입니다 : " + role);
+            throw new IllegalArgumentException("허용되지 않은 권한입니다 : " + role);
         }
         Member member = memberRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("회원이 존재하지 않습니다."));
@@ -98,6 +107,9 @@ public class MemberService implements UserDetailsService { // 로그인을 위�
         Member member = memberRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("회원이 존재하지 않습니다."));
         checkNotSelf(member); // [연습①] 본인 보호
+        if (postRepository.existsByAuthor(member) || commentRepository.existsByAuthor(member)) {
+            throw new IllegalArgumentException("작성한 글이나 댓글이 있는 회원은 삭제할 수 없습니다.");
+        }
         memberRepository.delete(member); // DELETE
     }
 

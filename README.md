@@ -41,7 +41,11 @@
 
 
 ### 9주차 - 게시판 CRUD와 본인 확인, 조회수와 내가 쓴 글 모아 보기 완료
-[BoardController.java : 실행/수정 완료](demo/src/main/java/com/example/demo/controller/BoardController.java)
+[BoardController.java : 실행/수정 완료](https://github.com/minju806/SPRING_BOOT_20221400/blob/main/demo/src/main/java/com/example/demo/controller/BoardController.java)
+
+
+### 10주차 - 페이징·검색·댓글, 내가 쓴 글 페이징 및 작성자 검색 완료
+[BoardController.java : 실행/수정 완료](https://github.com/minju806/SPRING_BOOT_20221400/blob/main/demo/src/main/java/com/example/demo/controller/BoardController.java)
 
 ---
 

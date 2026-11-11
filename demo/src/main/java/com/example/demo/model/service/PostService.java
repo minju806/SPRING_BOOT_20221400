@@ -11,6 +11,8 @@ import org.springframework.web.server.ResponseStatusException;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 
 import com.example.demo.model.domain.Member;
 import com.example.demo.model.domain.Post;
@@ -113,7 +115,22 @@ public class PostService {
         }
     }
         
-    public List<Post> findMyPosts(String username) {
-        return postRepository.findByAuthor_UsernameOrderByIdDesc(username);
+    public Page<Post> findMyPosts(String username, int page) {
+        PageRequest pageable = PageRequest.of(Math.max(page, 0), PAGE_SIZE, Sort.by(Sort.Direction.DESC, "id"));
+        return postRepository.findByAuthor_Username(username, pageable);
+    }
+
+    public static final int PAGE_SIZE = 10;
+
+    // [10주차] 단계 2 : 페이지 목록 + 검색 (검색어가 없으면 전체)
+    public Page<Post> findPage(String keyword, int page, String type) {
+        PageRequest pageable = PageRequest.of(Math.max(page, 0), PAGE_SIZE, Sort.by(Sort.Direction.DESC, "id"));
+        if (keyword == null || keyword.isBlank()) {
+            return postRepository.findAll(pageable);
+        }
+        if ("writer".equals(type)) {
+            return postRepository.searchByWriter(keyword.trim(), pageable);
+        }
+        return postRepository.search(keyword.trim(), pageable);
     }
 }
