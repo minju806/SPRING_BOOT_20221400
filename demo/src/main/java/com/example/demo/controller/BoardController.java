@@ -56,7 +56,8 @@ public class BoardController {
         }
     }
 
-    @GetMapping("/{id}") // 상세 : GET /board/3 (누구나)
+    // 상세 : GET /board/3 (누구나)
+    @GetMapping("/{id}")
     public String detail(@PathVariable Long id, Model model) {
         Post post = postService.read(id);
         model.addAttribute("post", post);
@@ -94,8 +95,12 @@ public class BoardController {
     // 글 삭제 후 목록으로 이동
     @PostMapping("/{id}/delete")
     public String delete(@PathVariable Long id) {
-        postService.delete(id);
-        return "redirect:/board?deleted";
+        try {
+            postService.delete(id);
+            return "redirect:/board?deleted";
+        } catch (IllegalStateException e) {
+            return "redirect:/board/" + id + "?deleteError";
+        }
     }
 
     @GetMapping("/my")

@@ -47,6 +47,9 @@
 ### 10주차 - 페이징·검색·댓글, 내가 쓴 글 페이징 및 작성자 검색 완료
 [BoardController.java : 실행/수정 완료](https://github.com/minju806/SPRING_BOOT_20221400/blob/main/demo/src/main/java/com/example/demo/controller/BoardController.java)
 
+### 11주차 - 모집글·포스터 업로드, 신청 바구니·트랜잭션 완료
+[CartController.java : 실행/수정 완료](https://github.com/minju806/SPRING_BOOT_20221400/blob/main/demo/src/main/java/com/example/demo/controller/CartController.java)
+
 ---
 
 ## 시험 대비 핵심 정리
