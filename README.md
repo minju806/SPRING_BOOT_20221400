@@ -50,6 +50,9 @@
 ### 11주차 - 모집글·포스터 업로드, 신청 바구니·트랜잭션 완료
 [CartController.java : 실행/수정 완료](https://github.com/minju806/SPRING_BOOT_20221400/blob/main/demo/src/main/java/com/example/demo/controller/CartController.java)
 
+### 12주차 - WebSocket 실시간 알림 완료
+[EnrollmentService.java : 실행/수정 완료](https://github.com/minju806/SPRING_BOOT_20221400/blob/main/demo/src/main/java/com/example/demo/model/service/EnrollmentService.java)
+
 ---
 
 ## 시험 대비 핵심 정리
