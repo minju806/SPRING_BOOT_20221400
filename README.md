@@ -53,6 +53,9 @@
 ### 12주차 - WebSocket 실시간 알림 완료
 [EnrollmentService.java : 실행/수정 완료](https://github.com/minju806/SPRING_BOOT_20221400/blob/main/demo/src/main/java/com/example/demo/model/service/EnrollmentService.java)
 
+### 13주차 - 동시성 제어와 선착순 신청, 중복 방지 완료
+[EnrollmentApiController.java : 실행/수정 완료](https://github.com/minju806/SPRING_BOOT_20221400/blob/main/demo/src/main/java/com/example/demo/controller/EnrollmentApiController.java)
+
 ---
 
 ## 시험 대비 핵심 정리
