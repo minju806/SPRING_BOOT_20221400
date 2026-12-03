@@ -74,7 +74,7 @@ public class CartController {
         }
         return "redirect:/cart";
     }
-    // [11주차 연습문제 ①] 신청 취소
+    // [11주차 연습문제 1] 신청 취소
     @PostMapping("/enrollments/{id}/cancel")
     public String cancel(@PathVariable Long id,
                         Principal principal,

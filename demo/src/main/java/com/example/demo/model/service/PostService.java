@@ -32,18 +32,18 @@ public class PostService {
     @Autowired
     private MemberRepository memberRepository;
 
-    @Autowired // [11주차] 단계 2 : 업로드 파일 저장소 (제공 코드)
+    @Autowired // [11주차 단계 2] : 업로드 파일 저장소 (제공 코드)
     private FileStore fileStore;
 
     @Autowired
     private EnrollmentRepository enrollmentRepository;
 
-    // 최신 글부터 목록에 보여준다.
+    // 최신 글순으로 전체 목록 조회
     public List<Post> findAll() {
         return postRepository.findAll(Sort.by(Sort.Direction.DESC, "id"));
     }
 
-    // 로그인한 회원을 작성자로 지정해 게시글을 저장한다.
+    // 로그인한 회원을 작성자로 지정해 게시글 저장
     public Post write(PostForm form, String username) {
         validate(form);
 
@@ -55,13 +55,13 @@ public class PostService {
         post.setContent(form.getContent());
         post.setAuthor(author);
         post.setCreatedAt(LocalDateTime.now());
-        post.setCapacity(form.getCapacity()); // [11주차] 단계 1 : 정원 (비우면 null = 일반 글)
-        post.setPosterFile(fileStore.save(form.getPoster())); // [11주차] 단계 2 : 포스터 저장 → 파일 이름 (없으면 null)
+        post.setCapacity(form.getCapacity()); // [11주차 단계 1] : 정원 (비우면 null = 일반 글)
+        post.setPosterFile(fileStore.save(form.getPoster())); // [11주차 단계 2] : 포스터 저장 → 파일 이름 (없으면 null)
 
         return postRepository.save(post);
     }
 
-    // [11주차] 단계 3 : 바구니에 담긴 글들 (번호 목록으로 한 번에)
+    // [11주차 단계 3] : 바구니에 담긴 글들 (번호 목록으로 한 번에)
     public List<Post> findAllById(Collection<Long> ids) {
         return postRepository.findAllById(ids); // SELECT ... WHERE id IN (?, ?, ?)
     }
@@ -132,7 +132,7 @@ public class PostService {
     }
 
     private void validate(PostForm form) {
-        // [11주차] 단계 1 : 모집 인원은 1~100명
+        // [11주차 단계 1] : 모집 인원은 1~100명
         if (form.getCapacity() != null && (form.getCapacity() < 1 || form.getCapacity() > 100)) {
             throw new IllegalArgumentException("모집 인원은 1~100명으로 입력하세요.");
         }
@@ -154,7 +154,7 @@ public class PostService {
 
     public static final int PAGE_SIZE = 10;
 
-    // [10주차] 단계 2 : 페이지 목록 + 검색 (검색어가 없으면 전체)
+    // [10주차 단계 2] : 페이지 목록 + 검색 (검색어가 없으면 전체)
     public Page<Post> findPage(String keyword, int page, String type) {
         PageRequest pageable = PageRequest.of(Math.max(page, 0), PAGE_SIZE, Sort.by(Sort.Direction.DESC, "id"));
         if (keyword == null || keyword.isBlank()) {

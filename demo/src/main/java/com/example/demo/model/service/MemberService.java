@@ -27,7 +27,7 @@ public class MemberService implements UserDetailsService { // 로그인을 위�
     @Autowired // SecurityConfig 에 등록한 BCryptPasswordEncoder 주입
     private PasswordEncoder passwordEncoder;
 
-    @Autowired // ① 필드 추가
+    @Autowired // [10주차] 회원 삭제 전 게시글 존재 확인용 주입
     private PostRepository postRepository;
 
     @Autowired
@@ -83,7 +83,7 @@ public class MemberService implements UserDetailsService { // 로그인을 위�
         return memberRepository.findAll(Sort.by("id"));
     }
 
-    public List<Member> search(String keyword) { // [7주차 연습①] 회원 검색
+    public List<Member> search(String keyword) { // [7주차 연습 1] 회원 검색
         return memberRepository.findByUsernameContainingOrNameContaining(keyword, keyword);
     }
 
@@ -91,7 +91,7 @@ public class MemberService implements UserDetailsService { // 로그인을 위�
         return memberRepository.findById(id);
     }
 
-    // 관리자가 부여할 수 있는 권한 (화면에서 넘어온 값을 그대로 믿지 않는다)
+    // 관리자가 부여할 수 있는 권한 목록 (클라이언트 입력값 검증용)
     private static final List<String> ROLES = List.of("USER", "MANAGER", "ADMIN");
 
     @PreAuthorize("hasRole('ADMIN')") // 관리자만 실행 가능 (2차 잠금)
@@ -101,16 +101,16 @@ public class MemberService implements UserDetailsService { // 로그인을 위�
         }
         Member member = memberRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("회원이 존재하지 않습니다."));
-        checkNotSelf(member); // [연습①] 본인 보호
+        checkNotSelf(member); // [6주차 연습 1] 본인 보호
         member.setRole(role);
-        return memberRepository.save(member); // UPDATE + [7주차] 바뀐 회원을 돌려준다
+        return memberRepository.save(member); // UPDATE ([7주차] 변경된 회원 반환)
     }
 
     @PreAuthorize("hasRole('ADMIN')") // 관리자만 실행 가능 (2차 잠금)
     public void deleteMember(Long id) { // 회원 삭제
         Member member = memberRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("회원이 존재하지 않습니다."));
-        checkNotSelf(member); // [연습①] 본인 보호
+        checkNotSelf(member); // [6주차 연습 1] 본인 보호
 
         if (postRepository.existsByAuthor(member) || commentRepository.existsByAuthor(member)) {
             throw new IllegalArgumentException("작성한 글이나 댓글이 있는 회원은 삭제할 수 없습니다.");
@@ -124,7 +124,7 @@ public class MemberService implements UserDetailsService { // 로그인을 위�
         memberRepository.delete(member); // DELETE
     }
 
-    // [연습①] 로그인한 본인이면 거부 (관리자 0명 방지)
+    // [6주차 연습 1] 로그인한 본인이면 거부 (관리자 0명 방지)
     private void checkNotSelf(Member member) {
         String me = SecurityContextHolder.getContext().getAuthentication().getName();
         if (member.getUsername().equals(me)) {

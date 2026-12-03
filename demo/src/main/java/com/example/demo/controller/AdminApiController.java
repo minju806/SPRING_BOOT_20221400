@@ -33,7 +33,7 @@ public class AdminApiController {
                 .orElse(ResponseEntity.notFound().build());                     // 없으면 404
     }
 
-    // [연습②] 실패(400)는 ApiExceptionHandler 가 한 곳에서 처리 → try-catch 제거
+    // [7주차 연습 2] 실패(400)는 ApiExceptionHandler 가 한 곳에서 처리 → try-catch 제거
     @PostMapping // 회원 등록 : POST /api/admin/members (본문 JSON → MemberForm)
     public ResponseEntity<MemberResponse> create(@RequestBody MemberForm form) {
         Member saved = memberService.signup(form); // 5주차 회원가입 로직 재사용 (BCrypt)

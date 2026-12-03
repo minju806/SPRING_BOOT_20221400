@@ -21,7 +21,7 @@ public class BoardController {
     @Autowired
     private PostService postService;
 
-    @Autowired // ① 필드 추가 (postService 아래)
+    @Autowired // [10주차] 댓글 서비스 주입
     CommentService commentService;
 
     // 게시판 목록
@@ -61,7 +61,7 @@ public class BoardController {
     public String detail(@PathVariable Long id, Model model) {
         Post post = postService.read(id);
         model.addAttribute("post", post);
-        model.addAttribute("comments", commentService.findByPost(post)); // ② 댓글 목록 → 화면에 댓글 영역
+        model.addAttribute("comments", commentService.findByPost(post)); // [10주차] 댓글 목록 전달
         return "board/detail";
     }
 

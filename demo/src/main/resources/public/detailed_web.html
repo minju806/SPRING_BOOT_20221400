@@ -9,7 +9,7 @@
 
         <title>웹(Web) 기술 스택 | 이민주 포트폴리오</title>
 
-        <!-- CSS FILES : 메인화면(index.html)과 동일한 파일을 그대로 사용해야 색상/폰트가 일치한다 -->
+        <!-- CSS FILES : 메인화면(index.html)과 동일한 파일을 사용해 색상/폰트 일치 -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -18,19 +18,16 @@
         <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
         <link href="/css/templatemo-first-portfolio-style.css" rel="stylesheet">
 
-        <!-- 이 페이지에서만 쓰는 추가 스타일.
-             원본 CSS는 건드리지 않고, 변수(:root)만 재사용해서 색감을 그대로 이어간다. -->
+        <!-- 이 페이지 전용 추가 스타일 (원본 CSS를 수정하지 않고 :root 변수만 재사용해 색감 유지) -->
         <style>
-            /* 밝은 배경 위에서 쓰기 위한 진한 강조색.
-               원본 민트(#14B789)는 흰 배경에서 대비가 낮아 작은 글씨에 부적합하다. */
+            /* 밝은 배경용 진한 강조색 (원본 민트 #14B789는 흰 배경 대비가 낮아 작은 글씨에 부적합) */
             :root {
                 --accent-dark: #0e7a5a;
             }
 
             /* ----- 상단 네비게이션 (밝은 배경용) -----
-               원본 .navbar 는 배경이 투명 + 글자/테두리가 흰색이라
-               컬러 히어로가 없는 이 페이지에서는 보이지 않는다.
-               템플릿의 .is-sticky(스크롤 시 흰 바) 스타일과 같은 방식으로 되돌린다. */
+               원본 .navbar는 배경 투명 및 흰색 글자/테두리라 컬러 히어로가 없는 페이지에서 보이지 않으므로
+               템플릿의 .is-sticky(스크롤 시 흰 바) 스타일과 동일하게 복원 */
             .navbar-solid {
                 position: relative;          /* 원본은 absolute → 콘텐츠 위에 겹침 */
                 background: var(--white-color);
@@ -187,7 +184,7 @@
 
         <nav class="navbar navbar-expand-lg navbar-solid">
             <div class="container">
-                <a href="/" class="navbar-brand">First</a>
+                <a href="/" class="navbar-brand">이민주</a>
 
                 <div class="d-flex align-items-center ms-auto">
                     <i class="navbar-icon bi-arrow-left-circle me-3"></i>
@@ -215,47 +212,12 @@
                             </p>
                         </div>
 
-                        <div class="col-lg-3 col-12 ms-auto mt-5 mt-lg-0">
-                            <div class="section-title-wrap d-flex justify-content-center align-items-center">
-                                <h2 class="text-white mb-0">$2,400</h2>
-                            </div>
-                        </div>
-
                     </div>
                 </div>
             </section>
 
             <!-- 메인화면 히어로 하단과 동일한 물결 장식 (색상 #535da1 = --primary-color) -->
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="#535da1" fill-opacity="1" d="M0,160L24,160C48,160,96,160,144,138.7C192,117,240,75,288,64C336,53,384,75,432,106.7C480,139,528,181,576,208C624,235,672,245,720,240C768,235,816,213,864,186.7C912,160,960,128,1008,133.3C1056,139,1104,181,1152,202.7C1200,224,1248,224,1296,197.3C1344,171,1392,117,1416,90.7L1440,64L1440,0L1416,0C1392,0,1344,0,1296,0C1248,0,1200,0,1152,0C1104,0,1056,0,1008,0C960,0,912,0,864,0C816,0,768,0,720,0C672,0,624,0,576,0C528,0,480,0,432,0C384,0,336,0,288,0C240,0,192,0,144,0C96,0,48,0,24,0L0,0Z"></path></svg>
-
-            <!-- ===== 요약 숫자 ===== -->
-            <section class="featured section-padding">
-                <div class="container">
-                    <div class="row">
-
-                        <div class="col-lg-3 col-6 py-2">
-                            <strong class="featured-numbers">18</strong>
-                            <p class="featured-text">웹 프로젝트</p>
-                        </div>
-
-                        <div class="col-lg-3 col-6 featured-border-start ps-5 py-2">
-                            <strong class="featured-numbers">7+</strong>
-                            <p class="featured-text">년 개발 경력</p>
-                        </div>
-
-                        <div class="col-lg-3 col-6 featured-border-start ps-5 py-2 mt-4 mt-lg-0">
-                            <strong class="featured-numbers">4</strong>
-                            <p class="featured-text">주요 기술 분야</p>
-                        </div>
-
-                        <div class="col-lg-3 col-6 featured-border-start ps-5 py-2 mt-4 mt-lg-0">
-                            <strong class="featured-numbers">99%</strong>
-                            <p class="featured-text">서비스 가동률</p>
-                        </div>
-
-                    </div>
-                </div>
-            </section>
 
             <!-- ===== 기술 스택 카드 ===== -->
             <section class="services section-padding">
@@ -274,12 +236,12 @@
                                 <h4>프론트엔드</h4>
                                 <p class="mb-4">사용자가 직접 보고 조작하는 화면을 담당합니다. 반응형 그리드로 PC와 모바일을 모두 지원합니다.</p>
 
-                                <a href="#" class="tech-tag">HTML5</a>
-                                <a href="#" class="tech-tag">CSS3</a>
-                                <a href="#" class="tech-tag">JavaScript (ES6+)</a>
-                                <a href="#" class="tech-tag">Bootstrap 5</a>
-                                <a href="#" class="tech-tag">jQuery</a>
-                                <a href="#" class="tech-tag">Thymeleaf</a>
+                                <span class="tech-tag">HTML5</span>
+                                <span class="tech-tag">CSS3</span>
+                                <span class="tech-tag">JavaScript (ES6+)</span>
+                                <span class="tech-tag">Bootstrap 5</span>
+                                <span class="tech-tag">jQuery</span>
+                                <span class="tech-tag">Thymeleaf</span>
                             </div>
                         </div>
 
@@ -289,12 +251,12 @@
                                 <h4>백엔드</h4>
                                 <p class="mb-4">요청을 처리하고 비즈니스 로직을 수행하는 서버 영역입니다. 이 포트폴리오 사이트도 동일한 구성으로 동작합니다.</p>
 
-                                <a href="#" class="tech-tag">Java 25</a>
-                                <a href="#" class="tech-tag">Spring Boot 4.1</a>
-                                <a href="#" class="tech-tag">Spring MVC</a>
-                                <a href="#" class="tech-tag">Spring Data JPA</a>
-                                <a href="#" class="tech-tag">Lombok</a>
-                                <a href="#" class="tech-tag">REST API</a>
+                                <span class="tech-tag">Java 25</span>
+                                <span class="tech-tag">Spring Boot 4.1</span>
+                                <span class="tech-tag">Spring MVC</span>
+                                <span class="tech-tag">Spring Data JPA</span>
+                                <span class="tech-tag">Lombok</span>
+                                <span class="tech-tag">REST API</span>
                             </div>
                         </div>
 
@@ -304,11 +266,11 @@
                                 <h4>데이터베이스</h4>
                                 <p class="mb-4">데이터를 안정적으로 저장하고 빠르게 조회합니다. 개발 단계와 운영 단계의 DB를 분리해 사용합니다.</p>
 
-                                <a href="#" class="tech-tag">MySQL</a>
-                                <a href="#" class="tech-tag">H2 Database</a>
-                                <a href="#" class="tech-tag">JPA / Hibernate</a>
-                                <a href="#" class="tech-tag">MyBatis</a>
-                                <a href="#" class="tech-tag">SQL 튜닝</a>
+                                <span class="tech-tag">MySQL</span>
+                                <span class="tech-tag">H2 Database</span>
+                                <span class="tech-tag">JPA / Hibernate</span>
+                                <span class="tech-tag">MyBatis</span>
+                                <span class="tech-tag">SQL 튜닝</span>
                             </div>
                         </div>
 
@@ -318,11 +280,11 @@
                                 <h4>개발 도구 &amp; 배포</h4>
                                 <p class="mb-4">협업과 배포 자동화를 위한 도구입니다. 형상관리와 빌드 과정을 표준화해 실수를 줄입니다.</p>
 
-                                <a href="#" class="tech-tag">Git / GitHub</a>
-                                <a href="#" class="tech-tag">Maven</a>
-                                <a href="#" class="tech-tag">Docker</a>
-                                <a href="#" class="tech-tag">AWS EC2</a>
-                                <a href="#" class="tech-tag">IntelliJ IDEA</a>
+                                <span class="tech-tag">Git / GitHub</span>
+                                <span class="tech-tag">Maven</span>
+                                <span class="tech-tag">Docker</span>
+                                <span class="tech-tag">AWS EC2</span>
+                                <span class="tech-tag">IntelliJ IDEA</span>
                             </div>
                         </div>
 
@@ -352,29 +314,29 @@
                         </div>
 
                         <div class="col-lg-5 col-12 ms-auto mt-5 mt-lg-0">
-                            <h3 class="mb-5">진행 방식</h3>
+                            <h3 class="mb-5">진행 과정</h3>
 
                             <div class="flow-item">
-                                <p class="flow-step mb-1">Step 01</p>
-                                <h5 class="mb-2">요구사항 분석</h5>
+                                <p class="flow-step mb-1">01</p>
+                                <h3 class="h5 mb-2">요구사항 분석</h3>
                                 <p class="mb-0">필요한 기능과 화면을 정리하고 개발 범위를 확정합니다.</p>
                             </div>
 
                             <div class="flow-item">
-                                <p class="flow-step mb-1">Step 02</p>
-                                <h5 class="mb-2">화면 설계 &amp; 퍼블리싱</h5>
+                                <p class="flow-step mb-1">02</p>
+                                <h3 class="h5 mb-2">화면 설계 &amp; 퍼블리싱</h3>
                                 <p class="mb-0">반응형 레이아웃으로 화면을 먼저 구현해 결과를 미리 확인합니다.</p>
                             </div>
 
                             <div class="flow-item">
-                                <p class="flow-step mb-1">Step 03</p>
-                                <h5 class="mb-2">서버 &amp; DB 개발</h5>
+                                <p class="flow-step mb-1">03</p>
+                                <h3 class="h5 mb-2">서버 &amp; DB 개발</h3>
                                 <p class="mb-0">Spring Boot 로 기능을 구현하고 데이터베이스와 연동합니다.</p>
                             </div>
 
                             <div class="flow-item">
-                                <p class="flow-step mb-1">Step 04</p>
-                                <h5 class="mb-2">테스트 &amp; 배포</h5>
+                                <p class="flow-step mb-1">04</p>
+                                <h3 class="h5 mb-2">테스트 &amp; 배포</h3>
                                 <p class="mb-0">테스트 후 서버에 배포하고 운영 상태를 모니터링합니다.</p>
                             </div>
                         </div>
@@ -389,10 +351,10 @@
                     <div class="row">
 
                         <div class="col-lg-8 col-12 mx-auto text-center">
-                            <h3 class="mb-3">함께 만들어 볼까요?</h3>
-                            <p class="mb-4">프로젝트에 대한 이야기를 들려주시면 적합한 기술 구성을 제안해 드립니다.</p>
+                            <h3 class="mb-3">웹(Web) 개발</h3>
+                            <p class="mb-4">다른 기술 분야도 메인 포트폴리오에서 확인할 수 있습니다.</p>
 
-                            <a href="/#section_5" class="custom-btn custom-border-btn btn">연락하기</a>
+                            <a href="/#section_5" class="custom-btn custom-border-btn btn">기술 목록 보기</a>
                             <a href="/" class="custom-btn btn ms-2">목록으로</a>
                         </div>
 
@@ -409,7 +371,7 @@
                     <div class="col-lg-12 col-12">
                         <div class="copyright-text-wrap">
                             <p class="mb-0">
-                                <span class="copyright-text">Copyright © 2036 <a href="/">First Portfolio</a> Company. All rights reserved.</span>
+                                <span class="copyright-text">© 2026 <a href="/">이민주 포트폴리오</a></span>
                                 Design:
                                 <a rel="sponsored" href="https://templatemo.com" target="_blank">TemplateMo</a>
                             </p>

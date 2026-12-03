@@ -14,17 +14,17 @@ import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 
-@Component // [11주차 제공] 업로드 파일 저장소 : 프로젝트 폴더 아래 uploads/ 에 저장한다
+@Component // [11주차 단계 2] 업로드 파일 저장소 : 프로젝트 폴더 아래 uploads/ 에 저장
 public class FileStore {
-    private static final Set<String> ALLOWED = Set.of("jpg", "jpeg", "png", "gif", "webp"); // ① 허용할 확장자만 (허용 목록)
+    private static final Set<String> ALLOWED = Set.of("jpg", "jpeg", "png", "gif", "webp"); // 1. 허용할 확장자만 (허용 목록)
     private final Path root; // 저장 폴더의 절대 경로
 
     public FileStore(@Value("${app.upload-dir:uploads}") String uploadDir) throws IOException {
         this.root = Paths.get(uploadDir).toAbsolutePath().normalize();
-        Files.createDirectories(root); // 폴더가 없으면 만든다
+        Files.createDirectories(root); // 폴더 미존재 시 자동 생성
     }
 
-    // 이미지 1개 저장 → 저장된 파일 이름을 돌려준다 (파일이 없으면 null)
+    // 이미지 1개 저장 후 저장된 파일 이름 반환 (파일 없으면 null)
     public String save(MultipartFile file) {
         if (file == null || file.isEmpty()) {
             return null; // 포스터를 고르지 않은 글
@@ -34,16 +34,16 @@ public class FileStore {
             throw new IllegalArgumentException("이미지 파일(jpg, png, gif, webp)만 올릴 수 있습니다.");
         }
         try (InputStream in = file.getInputStream()) {
-            if (!isImage(in.readNBytes(12))) { // ② 확장자·Content-Type 은 바꿀 수 있다 → 파일 앞부분(시그니처)을 직접 확인
+            if (!isImage(in.readNBytes(12))) { // 2. 확장자·Content-Type 위변조 방지를 위해 파일 앞부분(시그니처) 직접 확인
                 throw new IllegalArgumentException("이미지 파일이 아닙니다.");
             }
         } catch (IOException e) {
             throw new IllegalStateException("파일을 읽을 수 없습니다.", e);
         }
-        String storedName = UUID.randomUUID() + "." + ext.toLowerCase(); // ③ 이름은 서버가 새로 만든다 (덮어쓰기·../ 방지)
+        String storedName = UUID.randomUUID() + "." + ext.toLowerCase(); // // 3. 서버에서 새 파일명 생성 (덮어쓰기·../ 경로 조작 방지)
         Path target = root.resolve(storedName).normalize();
         try (InputStream in = file.getInputStream()) {
-            Files.copy(in, target, StandardCopyOption.REPLACE_EXISTING); // ④ static 폴더가 아닌 uploads/ 에 저장
+            Files.copy(in, target, StandardCopyOption.REPLACE_EXISTING); // 4. static 폴더가 아닌 uploads/ 에 저장
         } catch (IOException e) {
             throw new IllegalStateException("파일 저장에 실패했습니다.", e);
         }
@@ -59,7 +59,7 @@ public class FileStore {
                 Files.deleteIfExists(target);
             }
         } catch (IOException e) {
-            // 파일 삭제 실패는 글 삭제를 막지 않는다
+            // 파일 삭제 실패 시에도 글 삭제는 정상 진행
         }
     }
 

@@ -5,8 +5,8 @@ import java.time.LocalDateTime;
 import jakarta.persistence.*;
 import lombok.Data;
 
-@Entity // [11주차] 단계 4 : 신청 내역 (회원 1명이 모집글 1개에 신청) : enrollments 테이블
-@Table(name = "enrollments", uniqueConstraints = // [13주차] 단계 4 : 같은 회원 + 같은 모집글은 한 줄만 (DB 가 막는다)
+@Entity // [11주차 단계 4] : 신청 내역 (회원 1명이 모집글 1개에 신청) : enrollments 테이블
+@Table(name = "enrollments", uniqueConstraints = // [13주차 단계 4] 같은 회원 + 같은 모집글 중복 방지 (DB 제약)
     @UniqueConstraint(columnNames = {"member_id", "post_id"}))
 @Data
 public class Enrollment {

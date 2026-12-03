@@ -20,7 +20,7 @@ public class DemoController {
         return "hello"; // hello.html 연결
     }
 
-    @GetMapping("/hello2") // 2주차 연습문제
+    @GetMapping("/hello2") // [2주차 연습 1]
     public String hello2(Model model) {
         model.addAttribute("name", "이민주");
         model.addAttribute("major", "미디어소프트웨어");

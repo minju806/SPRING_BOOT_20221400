@@ -6,8 +6,8 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import com.example.demo.model.service.CommentService;
 
-@Controller // 댓글 컨트롤러 : 처리 후 글 상세 화면으로 돌아간다
-@RequestMapping("/board/{postId}/comments") // 댓글은 글 아래에 있다 → 주소도 글 아래
+@Controller // 댓글 컨트롤러 : 처리 후 글 상세 화면으로 리다이렉트
+@RequestMapping("/board/{postId}/comments") // 댓글은 글 하위 리소스이므로 URL도 글 경로 하위로 설정
 public class CommentController {
     @Autowired
     CommentService commentService;

@@ -11,5 +11,5 @@ import com.example.demo.model.domain.Member;
 public interface CommentRepository extends JpaRepository<Comment, Long> {
     List<Comment> findByPostOrderByIdAsc(Post post); // 이 글의 댓글 (오래된 순)
 
-    boolean existsByAuthor(Member author); // 이 회원이 쓴 댓글이 있는지
+    boolean existsByAuthor(Member author); // 해당 회원이 작성한 댓글 존재 여부
 }

@@ -14,6 +14,6 @@ public interface MemberRepository extends JpaRepository<Member, Long> {
     // 아이디 중복 확인 (존재하면 true)
     boolean existsByUsername(String username);
 
-    // [7주차 연습①] 아이디 또는 이름에 검색어가 들어간 회원 (LIKE %keyword%)
+    // [7주차 연습 1] 아이디 또는 이름에 검색어가 들어간 회원 (LIKE %keyword%)
     List<Member> findByUsernameContainingOrNameContaining(String username, String name);
 }

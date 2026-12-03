@@ -18,7 +18,7 @@ public class MemberApiController {
 
     @GetMapping("/hello") // 첫 번째 API : GET /api/hello (누구나)
     public Map<String, Object> hello() {
-        // Map 을 반환하면 스프링이 JSON 으로 바꿔 준다
+        // Map 반환 시 스프링이 JSON으로 자동 변환
         return Map.of("message", "안녕하세요, REST API!",
                       "time", LocalDateTime.now().withNano(0));
     }
